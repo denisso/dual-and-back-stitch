@@ -1,0 +1,812 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dual N-Back Game</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="3f0f14f2db01100f===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#00652C',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#15803D',
+        'on-primary-container': '#D3FFD5',
+        'secondary': '#006398',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#5BB8FE',
+        'on-secondary-container': '#00476E',
+        'tertiary': '#97344A',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#B64C62',
+        'on-tertiary-container': '#FFF1F1',
+        'error': '#BF0715',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000B',
+        'success': '#006E2D',
+        'on-success': '#FFFFFF',
+        'success-container': '#7FFC97',
+        'on-success-container': '#002109',
+        'background': '#F8FAF8',
+        'on-background': '#191C1B',
+        'surface': '#F8FAF8',
+        'surface-dim': '#D8DAD9',
+        'surface-bright': '#F8FAF8',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F2F4F2',
+        'surface-container': '#ECEEEC',
+        'surface-container-high': '#E6E9E7',
+        'surface-container-highest': '#E1E3E1',
+        'on-surface': '#191C1B',
+        'surface-variant': '#DAE6D7',
+        'on-surface-variant': '#3F493F',
+        'outline': '#6F7A6E',
+        'outline-variant': '#BECABC',
+        'inverse-surface': '#2E3130',
+        'inverse-on-surface': '#EFF1EF',
+        'inverse-primary': '#79DB8D',
+        'shadow': '#000000',
+        'scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"IBM Plex Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&amp;family=Inter:wght@400;600&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-surface-variant selection:text-on-surface">
+  <div class="min-h-screen flex flex-col justify-between px-gutter-md py-gutter-lg md:px-page-margin md:py-gutter-lg max-w-5xl mx-auto relative overflow-x-hidden">
+
+    <!-- Top Header: Split Minimal (Left-aligned title + compact N & speed controls; Right-aligned gear icon) -->
+    <header class="w-full flex flex-col md:flex-row md:items-center justify-between gap-gutter-md">
+      <div class="flex flex-wrap items-center gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <div class="w-9 h-9 rounded-md bg-primary text-on-primary flex items-center justify-center shadow-sm" aria-hidden="true">
+            <span class="material-symbols-outlined text-title-md">grid_view</span>
+          </div>
+          <div>
+            <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Dual N-Back</h1>
+          </div>
+        </div>
+
+        <!-- Compact Level Selector -->
+        <div class="flex items-center gap-gutter-xs bg-surface-container-low p-1 rounded-full border border-outline-variant" role="group" aria-label="N-back level">
+          <button data-component-id="chip-level-1" data-component-type="chip" data-component-variant="filter" data-n-level="1" aria-pressed="false" type="button" class="n-level-btn inline-flex items-center justify-center px-3 py-1 rounded-full bg-surface-container-lowest text-on-surface-variant font-label text-label-sm hover:bg-surface-container transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-sm">1-back</span>
+          </button>
+          <button data-component-id="chip-level-2" data-component-type="chip" data-component-variant="filter" data-n-level="2" aria-pressed="true" type="button" class="n-level-btn inline-flex items-center justify-center px-3 py-1 rounded-full bg-primary text-on-primary font-label text-label-sm transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-sm">2-back</span>
+          </button>
+          <button data-component-id="chip-level-3" data-component-type="chip" data-component-variant="filter" data-n-level="3" aria-pressed="false" type="button" class="n-level-btn inline-flex items-center justify-center px-3 py-1 rounded-full bg-surface-container-lowest text-on-surface-variant font-label text-label-sm hover:bg-surface-container transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-sm">3-back</span>
+          </button>
+          <button data-component-id="chip-level-4" data-component-type="chip" data-component-variant="filter" data-n-level="4" aria-pressed="false" type="button" class="n-level-btn inline-flex items-center justify-center px-3 py-1 rounded-full bg-surface-container-lowest text-on-surface-variant font-label text-label-sm hover:bg-surface-container transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-sm">4-back</span>
+          </button>
+        </div>
+
+        <!-- Compact Speed / Interval Selector -->
+        <div class="flex items-center gap-gutter-xs bg-surface-container-low p-1 rounded-full border border-outline-variant" role="group" aria-label="Stimulus interval">
+          <button data-component-id="chip-speed-25" data-component-type="chip" data-component-variant="filter" data-speed="2500" aria-pressed="false" type="button" class="speed-btn inline-flex items-center justify-center px-3 py-1 rounded-full bg-surface-container-lowest text-on-surface-variant font-mono text-mono-sm tabular-nums hover:bg-surface-container transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="mono-sm">2.5 s</span>
+          </button>
+          <button data-component-id="chip-speed-20" data-component-type="chip" data-component-variant="filter" data-speed="2000" aria-pressed="true" type="button" class="speed-btn inline-flex items-center justify-center px-3 py-1 rounded-full bg-secondary text-on-secondary font-mono text-mono-sm tabular-nums transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="mono-sm">2.0 s</span>
+          </button>
+          <button data-component-id="chip-speed-15" data-component-type="chip" data-component-variant="filter" data-speed="1500" aria-pressed="false" type="button" class="speed-btn inline-flex items-center justify-center px-3 py-1 rounded-full bg-surface-container-lowest text-on-surface-variant font-mono text-mono-sm tabular-nums hover:bg-surface-container transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="mono-sm">1.5 s</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Right: Quiet trial counter + Settings Gear Icon -->
+      <div class="flex items-center justify-end gap-gutter-sm">
+        <div id="trial-status-pill" class="inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded-full bg-surface-container-low border border-outline-variant">
+          <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Trial</span>
+          <span id="trial-counter" class="font-mono text-mono-sm text-on-surface tabular-nums" data-design-text-token="mono-sm">0 / 20</span>
+        </div>
+
+        <button id="open-settings-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Open settings" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-surface-container-lowest text-on-surface-variant border border-outline-variant shadow-sm hover:bg-surface-container-low hover:text-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined">settings</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Centre Stage: Clean 3x3 Grid (no running score covers the grid) -->
+    <main class="flex-1 flex flex-col items-center justify-center py-gutter-lg gap-gutter-md">
+      <div id="nback-grid" role="grid" aria-label="3 by 3 stimulus grid" class="grid grid-cols-3 gap-gutter-md p-gutter-md rounded-xl bg-surface-container-low border border-outline-variant shadow-sm w-full max-w-[380px] aspect-square">
+        <div data-cell="0" role="gridcell" class="grid-cell rounded-md bg-surface-container-lowest border border-outline-variant shadow-sm transition-colors duration-state-change ease-state-change"></div>
+        <div data-cell="1" role="gridcell" class="grid-cell rounded-md bg-surface-container-lowest border border-outline-variant shadow-sm transition-colors duration-state-change ease-state-change"></div>
+        <div data-cell="2" role="gridcell" class="grid-cell rounded-md bg-surface-container-lowest border border-outline-variant shadow-sm transition-colors duration-state-change ease-state-change"></div>
+        <div data-cell="3" role="gridcell" class="grid-cell rounded-md bg-surface-container-lowest border border-outline-variant shadow-sm transition-colors duration-state-change ease-state-change"></div>
+        <div data-cell="4" role="gridcell" class="grid-cell rounded-md bg-surface-container-lowest border border-outline-variant shadow-sm transition-colors duration-state-change ease-state-change"></div>
+        <div data-cell="5" role="gridcell" class="grid-cell rounded-md bg-surface-container-lowest border border-outline-variant shadow-sm transition-colors duration-state-change ease-state-change"></div>
+        <div data-cell="6" role="gridcell" class="grid-cell rounded-md bg-surface-container-lowest border border-outline-variant shadow-sm transition-colors duration-state-change ease-state-change"></div>
+        <div data-cell="7" role="gridcell" class="grid-cell rounded-md bg-surface-container-lowest border border-outline-variant shadow-sm transition-colors duration-state-change ease-state-change"></div>
+        <div data-cell="8" role="gridcell" class="grid-cell rounded-md bg-surface-container-lowest border border-outline-variant shadow-sm transition-colors duration-state-change ease-state-change"></div>
+      </div>
+
+      <!-- Quiet cue line below the grid (never covers the grid) -->
+      <p id="stage-hint" data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant text-center min-h-[20px]">Press Start to begin a 2-back block. Match Position (A) or Sound (L).</p>
+    </main>
+
+    <!-- Bottom Response & Action Bar -->
+    <footer class="w-full flex flex-col sm:flex-row items-center justify-center gap-gutter-md pb-gutter-sm">
+      <div class="flex items-center gap-gutter-md w-full sm:w-auto justify-center">
+        <!-- Position Response Toggle -->
+        <button id="btn-position" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" aria-pressed="false" class="flex-1 sm:flex-initial min-w-[152px] inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3.5 rounded-full bg-surface-container-lowest text-on-surface border border-outline-variant font-label text-label-lg shadow-sm hover:bg-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary active:scale-[0.98] transition-transform duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">apps</span>
+          <span data-design-text-token="label-lg">Position</span>
+          <span class="font-mono text-mono-sm text-on-surface-variant bg-surface-container-low px-2 py-0.5 rounded-full" data-design-text-token="mono-sm">A</span>
+        </button>
+
+        <!-- Sound Response Toggle -->
+        <button id="btn-sound" data-component-id="button-secondary-sound" data-component-type="button" data-component-variant="secondary" type="button" aria-pressed="false" class="flex-1 sm:flex-initial min-w-[152px] inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3.5 rounded-full bg-surface-container-lowest text-on-surface border border-outline-variant font-label text-label-lg shadow-sm hover:bg-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary active:scale-[0.98] transition-transform duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-title-md text-secondary" aria-hidden="true">graphic_eq</span>
+          <span data-design-text-token="label-lg">Sound</span>
+          <span class="font-mono text-mono-sm text-on-surface-variant bg-surface-container-low px-2 py-0.5 rounded-full" data-design-text-token="mono-sm">L</span>
+        </button>
+      </div>
+
+      <!-- Start / Next Primary Action -->
+      <button id="btn-start-next" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="w-full sm:w-auto min-w-[144px] inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-3.5 rounded-full bg-primary text-on-primary font-label text-label-lg shadow-sm hover:bg-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary active:scale-[0.98] transition-transform duration-state-change ease-state-change">
+        <span id="start-icon" class="material-symbols-outlined" aria-hidden="true">play_arrow</span>
+        <span id="start-label" data-design-text-token="label-lg">Start</span>
+      </button>
+    </footer>
+
+    <!-- Slide-in Progress Panel (shown ONLY after a block ends) -->
+    <aside id="progress-panel" aria-label="Block progress summary" class="hidden fixed bottom-gutter-lg right-gutter-lg z-30 w-full max-w-md transition-transform duration-surface-enter ease-surface-enter">
+      <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-container-lowest border border-outline-variant rounded-xl p-gutter-lg shadow-xl flex flex-col gap-gutter-md">
+        <header class="flex items-start justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Block complete</h2>
+            <p id="summary-meta" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums">2-back · 20 trials · 2.0 s</p>
+          </div>
+          <button id="close-progress-btn" type="button" aria-label="Close summary" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-surface-container-low text-on-surface-variant hover:bg-surface-container transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md">close</span>
+          </button>
+        </header>
+
+        <!-- Channel Percentages (Position vs Sound) -->
+        <div class="grid grid-cols-2 gap-gutter-md">
+          <div class="bg-surface-container-low rounded-DEFAULT p-gutter-md flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Position</span>
+            <span id="pos-score-pct" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-primary tabular-nums">85%</span>
+            <span id="pos-breakdown" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">5H · 1M · 0FA</span>
+          </div>
+          <div class="bg-surface-container-low rounded-DEFAULT p-gutter-md flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Sound</span>
+            <span id="snd-score-pct" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-secondary tabular-nums">80%</span>
+            <span id="snd-breakdown" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">4H · 1M · 1FA</span>
+          </div>
+        </div>
+
+        <!-- Totals Row (Hits, Misses, False Alarms) -->
+        <div class="grid grid-cols-3 gap-gutter-sm text-center bg-surface-container-low rounded-DEFAULT p-gutter-sm">
+          <div class="flex flex-col">
+            <span data-design-text-token="mono-md" id="total-hits" class="font-mono text-mono-md text-success tabular-nums">9</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Hits</span>
+          </div>
+          <div class="flex flex-col">
+            <span data-design-text-token="mono-md" id="total-misses" class="font-mono text-mono-md text-error tabular-nums">2</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Misses</span>
+          </div>
+          <div class="flex flex-col">
+            <span data-design-text-token="mono-md" id="total-fa" class="font-mono text-mono-md text-error tabular-nums">1</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">False alarms</span>
+          </div>
+        </div>
+
+        <!-- Small Level Meter: Current N and Best N cleared at 80%+ on both channels -->
+        <div class="flex flex-col gap-gutter-sm pt-1">
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Level meter (80%+ both channels)</span>
+            <span id="best-n-label" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary tabular-nums">Best: 2-back</span>
+          </div>
+          <div id="level-meter-bars" class="grid grid-cols-4 gap-gutter-xs" aria-label="N-back level meter">
+            <div data-meter="1" class="h-2.5 rounded-full bg-primary"></div>
+            <div data-meter="2" class="h-2.5 rounded-full bg-primary"></div>
+            <div data-meter="3" class="h-2.5 rounded-full bg-surface-container-high"></div>
+            <div data-meter="4" class="h-2.5 rounded-full bg-surface-container-high"></div>
+          </div>
+          <div class="grid grid-cols-4 gap-gutter-xs text-center">
+            <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">1</span>
+            <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">2</span>
+            <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">3</span>
+            <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">4</span>
+          </div>
+        </div>
+
+        <footer class="flex items-center justify-end gap-gutter-sm pt-1">
+          <button id="panel-next-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-2.5 rounded-full bg-primary text-on-primary font-label text-label-lg shadow-sm hover:bg-primary-container transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg">Next block</span>
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+          </button>
+        </footer>
+      </article>
+    </aside>
+
+    <!-- Settings Slide-Over Drawer (behind gear icon in corner) -->
+    <div id="settings-backdrop" class="hidden fixed inset-0 z-40 bg-scrim/25 transition-opacity duration-surface-enter ease-surface-enter"></div>
+    <aside id="settings-drawer" aria-label="Settings" class="hidden fixed top-gutter-md right-gutter-md bottom-gutter-md z-50 w-full max-w-sm bg-surface-container-lowest border border-outline-variant rounded-xl shadow-xl p-gutter-lg flex flex-col justify-between gap-gutter-lg overflow-y-auto">
+      <div class="flex flex-col gap-gutter-lg">
+        <header class="flex items-center justify-between">
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Settings</h2>
+          <button id="close-settings-btn" data-component-id="button-icon-close" data-component-type="button" data-component-variant="icon" type="button" aria-label="Close settings" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface-container-low text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined">close</span>
+          </button>
+        </header>
+
+        <!-- Toggle: Audio on/off -->
+        <label data-component-id="toggle-description" data-component-type="toggle" data-component-variant="with-description" class="flex items-start justify-between gap-gutter-md cursor-pointer">
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="body-md" class="font-body text-body-md font-semibold text-on-surface">Audio cues</span>
+            <span data-design-text-token="body-sm" id="audio-desc" class="font-body text-body-sm text-on-surface-variant">Training in silence still scores the position channel.</span>
+          </div>
+          <button id="toggle-audio" type="button" role="switch" aria-checked="true" aria-describedby="audio-desc" class="relative inline-flex h-7 w-12 shrink-0 cursor-pointer items-center rounded-full bg-primary p-0.5 transition-colors duration-state-change ease-state-change mt-0.5">
+            <span class="toggle-thumb pointer-events-none inline-block h-5 w-5 translate-x-5 rounded-full bg-on-primary shadow-sm transition-transform duration-state-change ease-state-change"></span>
+          </button>
+        </label>
+
+        <!-- Toggle: Visual hints -->
+        <label data-component-id="toggle-description-hints" data-component-type="toggle" data-component-variant="with-description" class="flex items-start justify-between gap-gutter-md cursor-pointer">
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="body-md" class="font-body text-body-md font-semibold text-on-surface">Visual hints</span>
+            <span data-design-text-token="body-sm" id="hints-desc" class="font-body text-body-sm text-on-surface-variant">Emphasise the lit cell with a crisp border for beginners.</span>
+          </div>
+          <button id="toggle-hints" type="button" role="switch" aria-checked="false" aria-describedby="hints-desc" class="relative inline-flex h-7 w-12 shrink-0 cursor-pointer items-center rounded-full bg-surface-container-highest border border-outline-variant p-0.5 transition-colors duration-state-change ease-state-change mt-0.5">
+            <span class="toggle-thumb pointer-events-none inline-block h-5 w-5 translate-x-0 rounded-full bg-surface-container-lowest shadow-sm transition-transform duration-state-change ease-state-change"></span>
+          </button>
+        </label>
+
+        <!-- Letter set (5 or 9 consonants) -->
+        <div class="flex flex-col gap-gutter-sm">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Letter set</span>
+          <div class="grid grid-cols-2 gap-gutter-sm">
+            <button type="button" data-letters="5" aria-pressed="true" class="letter-set-btn px-gutter-md py-2 rounded-full bg-primary text-on-primary font-label text-label-sm transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-sm">5 consonants</span>
+            </button>
+            <button type="button" data-letters="9" aria-pressed="false" class="letter-set-btn px-gutter-md py-2 rounded-full bg-surface-container-low text-on-surface-variant border border-outline-variant font-label text-label-sm hover:bg-surface-container transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-sm">9 consonants</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Voice (Female / Male) -->
+        <div class="flex flex-col gap-gutter-sm">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Spoken voice</span>
+          <div class="grid grid-cols-2 gap-gutter-sm">
+            <button type="button" data-voice="female" aria-pressed="true" class="voice-btn px-gutter-md py-2 rounded-full bg-primary text-on-primary font-label text-label-sm transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-sm">Female</span>
+            </button>
+            <button type="button" data-voice="male" aria-pressed="false" class="voice-btn px-gutter-md py-2 rounded-full bg-surface-container-low text-on-surface-variant border border-outline-variant font-label text-label-sm hover:bg-surface-container transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-sm">Male</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Session length (20, 40, 60 trials) -->
+        <div class="flex flex-col gap-gutter-sm">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Session length</span>
+          <div class="grid grid-cols-3 gap-gutter-sm">
+            <button type="button" data-length="20" aria-pressed="true" class="length-btn px-gutter-md py-2 rounded-full bg-primary text-on-primary font-mono text-mono-sm tabular-nums transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="mono-sm">20</span>
+            </button>
+            <button type="button" data-length="40" aria-pressed="false" class="length-btn px-gutter-md py-2 rounded-full bg-surface-container-low text-on-surface-variant border border-outline-variant font-mono text-mono-sm tabular-nums hover:bg-surface-container transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="mono-sm">40</span>
+            </button>
+            <button type="button" data-length="60" aria-pressed="false" class="length-btn px-gutter-md py-2 rounded-full bg-surface-container-low text-on-surface-variant border border-outline-variant font-mono text-mono-sm tabular-nums hover:bg-surface-container transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="mono-sm">60</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">
+        Changes apply immediately to the next block.
+      </p>
+    </aside>
+  </div>
+
+  <script>
+    (function () {
+      const LETTERS_5 = ['A', 'B', 'C', 'G', 'K'];
+      const LETTERS_9 = ['A', 'B', 'C', 'G', 'K', 'L', 'M', 'R', 'T'];
+
+      const state = {
+        nLevel: 2,
+        bestClearedN: 1,
+        intervalMs: 2000,
+        sessionLength: 20,
+        audioEnabled: true,
+        visualHints: false,
+        letterSetSize: 5,
+        voiceType: 'female',
+        running: false,
+        blockFinished: false,
+        trialIndex: 0,
+        sequence: [],
+        posPressed: false,
+        sndPressed: false,
+        stats: {
+          pos: { hits: 0, misses: 0, fa: 0 },
+          snd: { hits: 0, misses: 0, fa: 0 }
+        },
+        timers: []
+      };
+
+      try {
+        const savedBest = localStorage.getItem('dualNBackBestN');
+        if (savedBest) state.bestClearedN = Math.max(1, Math.min(4, parseInt(savedBest, 10) || 1));
+      } catch (e) {}
+
+      const cells = Array.from(document.querySelectorAll('.grid-cell'));
+      const trialCounter = document.getElementById('trial-counter');
+      const stageHint = document.getElementById('stage-hint');
+      const btnStartNext = document.getElementById('btn-start-next');
+      const startLabel = document.getElementById('start-label');
+      const startIcon = document.getElementById('start-icon');
+      const btnPosition = document.getElementById('btn-position');
+      const btnSound = document.getElementById('btn-sound');
+
+      const progressPanel = document.getElementById('progress-panel');
+      const closeProgressBtn = document.getElementById('close-progress-btn');
+      const panelNextBtn = document.getElementById('panel-next-btn');
+
+      const settingsDrawer = document.getElementById('settings-drawer');
+      const settingsBackdrop = document.getElementById('settings-backdrop');
+      const openSettingsBtn = document.getElementById('open-settings-btn');
+      const closeSettingsBtn = document.getElementById('close-settings-btn');
+
+      function clearTimers() {
+        while (state.timers.length) {
+          clearTimeout(state.timers.pop());
+        }
+      }
+
+      function speakLetter(letter) {
+        if (!state.audioEnabled || !('speechSynthesis' in window)) return;
+        try {
+          window.speechSynthesis.cancel();
+          const utter = new SpeechSynthesisUtterance(letter);
+          utter.rate = 1.05;
+          utter.pitch = state.voiceType === 'male' ? 0.78 : 1.18;
+          window.speechSynthesis.speak(utter);
+        } catch (e) {}
+      }
+
+      function clearGridVisuals() {
+        cells.forEach(cell => {
+          cell.className = 'grid-cell rounded-md bg-surface-container-lowest border border-outline-variant shadow-sm transition-colors duration-state-change ease-state-change';
+        });
+      }
+
+      function lightCell(index) {
+        clearGridVisuals();
+        const cell = cells[index];
+        if (!cell) return;
+        const hintRing = state.visualHints ? 'ring-4 ring-primary-container/35 border-2 border-primary-container' : 'border border-primary';
+        cell.className = `grid-cell rounded-md bg-primary ${hintRing} shadow-md transition-colors duration-state-change ease-state-change`;
+      }
+
+      function flashFeedback(cellIndex, isHit) {
+        const cell = cells[cellIndex];
+        if (!cell) return;
+        if (isHit) {
+          cell.className = 'grid-cell rounded-md bg-success text-on-success border-2 border-success shadow-md transition-colors duration-state-change ease-state-change';
+        } else {
+          cell.className = 'grid-cell rounded-md bg-error text-on-error border-2 border-error shadow-md transition-colors duration-state-change ease-state-change';
+        }
+        const t = setTimeout(() => {
+          if (state.running) clearGridVisuals();
+        }, 260);
+        state.timers.push(t);
+      }
+
+      function updateTrialDisplay() {
+        trialCounter.textContent = `${state.trialIndex} / ${state.sessionLength}`;
+      }
+
+      function resetResponseButtons() {
+        state.posPressed = false;
+        state.sndPressed = false;
+        btnPosition.setAttribute('aria-pressed', 'false');
+        btnSound.setAttribute('aria-pressed', 'false');
+        btnPosition.classList.remove('bg-primary-container', 'text-on-primary', 'border-primary');
+        btnPosition.classList.add('bg-surface-container-lowest', 'text-on-surface', 'border-outline-variant');
+        btnSound.classList.remove('bg-secondary', 'text-on-secondary', 'border-secondary');
+        btnSound.classList.add('bg-surface-container-lowest', 'text-on-surface', 'border-outline-variant');
+      }
+
+      function generateSequence() {
+        const pool = state.letterSetSize === 9 ? LETTERS_9 : LETTERS_5;
+        const seq = [];
+        for (let i = 0; i < state.sessionLength; i++) {
+          let pos = Math.floor(Math.random() * 9);
+          let letter = pool[Math.floor(Math.random() * pool.length)];
+          if (i >= state.nLevel) {
+            if (Math.random() < 0.28) pos = seq[i - state.nLevel].pos;
+            if (Math.random() < 0.28) letter = seq[i - state.nLevel].letter;
+          }
+          seq.push({ pos, letter });
+        }
+        return seq;
+      }
+
+      function evaluateTrial(idx) {
+        if (idx < 0 || idx >= state.sequence.length) return;
+        const cur = state.sequence[idx];
+        const prev = idx >= state.nLevel ? state.sequence[idx - state.nLevel] : null;
+        const posMatch = prev ? cur.pos === prev.pos : false;
+        const sndMatch = prev ? cur.letter === prev.letter : false;
+
+        if (state.posPressed) {
+          if (posMatch) {
+            state.stats.pos.hits++;
+            flashFeedback(cur.pos, true);
+          } else {
+            state.stats.pos.fa++;
+            flashFeedback(cur.pos, false);
+          }
+        } else if (posMatch) {
+          state.stats.pos.misses++;
+          flashFeedback(cur.pos, false);
+        }
+
+        if (state.audioEnabled) {
+          if (state.sndPressed) {
+            if (sndMatch) state.stats.snd.hits++;
+            else state.stats.snd.fa++;
+          } else if (sndMatch) {
+            state.stats.snd.misses++;
+          }
+        }
+      }
+
+      function finishBlock() {
+        state.running = false;
+        state.blockFinished = true;
+        clearTimers();
+        clearGridVisuals();
+        resetResponseButtons();
+
+        startLabel.textContent = 'Next';
+        startIcon.textContent = 'arrow_forward';
+        btnStartNext.classList.remove('bg-error', 'text-on-error', 'hover:bg-tertiary');
+        btnStartNext.classList.add('bg-primary', 'text-on-primary', 'hover:bg-primary-container');
+        stageHint.textContent = 'Block complete. Review your channel scores below.';
+
+        const posTotal = state.stats.pos.hits + state.stats.pos.misses + state.stats.pos.fa;
+        const posPct = posTotal > 0 ? Math.round((state.stats.pos.hits / posTotal) * 100) : 100;
+
+        const sndTotal = state.stats.snd.hits + state.stats.snd.misses + state.stats.snd.fa;
+        const sndPct = !state.audioEnabled ? 0 : (sndTotal > 0 ? Math.round((state.stats.snd.hits / sndTotal) * 100) : 100);
+
+        if (posPct >= 80 && (!state.audioEnabled || sndPct >= 80)) {
+          if (state.nLevel > state.bestClearedN) {
+            state.bestClearedN = state.nLevel;
+            try { localStorage.setItem('dualNBackBestN', String(state.bestClearedN)); } catch (e) {}
+          }
+        }
+
+        document.getElementById('summary-meta').textContent =
+          `${state.nLevel}-back · ${state.sessionLength} trials · ${(state.intervalMs / 1000).toFixed(1)} s`;
+        document.getElementById('pos-score-pct').textContent = `${posPct}%`;
+        document.getElementById('pos-breakdown').textContent =
+          `${state.stats.pos.hits}H · ${state.stats.pos.misses}M · ${state.stats.pos.fa}FA`;
+
+        document.getElementById('snd-score-pct').textContent = state.audioEnabled ? `${sndPct}%` : 'Muted';
+        document.getElementById('snd-breakdown').textContent = state.audioEnabled
+          ? `${state.stats.snd.hits}H · ${state.stats.snd.misses}M · ${state.stats.snd.fa}FA`
+          : 'Silent mode';
+
+        document.getElementById('total-hits').textContent = String(state.stats.pos.hits + state.stats.snd.hits);
+        document.getElementById('total-misses').textContent = String(state.stats.pos.misses + state.stats.snd.misses);
+        document.getElementById('total-fa').textContent = String(state.stats.pos.fa + state.stats.snd.fa);
+        document.getElementById('best-n-label').textContent = `Best: ${state.bestClearedN}-back`;
+
+        document.querySelectorAll('[data-meter]').forEach(bar => {
+          const lvl = parseInt(bar.getAttribute('data-meter'), 10);
+          if (lvl === state.nLevel) {
+            bar.className = 'h-2.5 rounded-full bg-secondary';
+          } else if (lvl <= state.bestClearedN) {
+            bar.className = 'h-2.5 rounded-full bg-primary';
+          } else {
+            bar.className = 'h-2.5 rounded-full bg-surface-container-high';
+          }
+        });
+
+        progressPanel.classList.remove('hidden');
+      }
+
+      function runTrial() {
+        if (!state.running) return;
+        if (state.trialIndex >= state.sessionLength) {
+          finishBlock();
+          return;
+        }
+
+        const idx = state.trialIndex;
+        state.trialIndex++;
+        updateTrialDisplay();
+        resetResponseButtons();
+
+        const item = state.sequence[idx];
+        lightCell(item.pos);
+        speakLetter(item.letter);
+
+        const activeDuration = Math.round(state.intervalMs * 0.45);
+        const tBlank = setTimeout(() => {
+          if (state.running) clearGridVisuals();
+        }, activeDuration);
+
+        const tNext = setTimeout(() => {
+          if (!state.running) return;
+          evaluateTrial(idx);
+          const tStep = setTimeout(runTrial, 240);
+          state.timers.push(tStep);
+        }, state.intervalMs - 240);
+
+        state.timers.push(tBlank, tNext);
+      }
+
+      function stopBlock() {
+        state.running = false;
+        state.blockFinished = false;
+        clearTimers();
+        if ('speechSynthesis' in window) {
+          try { window.speechSynthesis.cancel(); } catch (e) {}
+        }
+        clearGridVisuals();
+        resetResponseButtons();
+        state.trialIndex = 0;
+        updateTrialDisplay();
+        startLabel.textContent = 'Start';
+        startIcon.textContent = 'play_arrow';
+        btnStartNext.classList.remove('bg-error', 'text-on-error', 'hover:bg-tertiary');
+        btnStartNext.classList.add('bg-primary', 'text-on-primary', 'hover:bg-primary-container');
+        stageHint.textContent = `Block stopped. Press Start to begin a ${state.nLevel}-back block.`;
+      }
+
+      function startBlock() {
+        clearTimers();
+        progressPanel.classList.add('hidden');
+        state.running = true;
+        state.blockFinished = false;
+        state.trialIndex = 0;
+        state.stats = {
+          pos: { hits: 0, misses: 0, fa: 0 },
+          snd: { hits: 0, misses: 0, fa: 0 }
+        };
+        state.sequence = generateSequence();
+        startLabel.textContent = 'Stop';
+        startIcon.textContent = 'stop';
+        btnStartNext.classList.remove('bg-primary', 'text-on-primary', 'hover:bg-primary-container');
+        btnStartNext.classList.add('bg-error', 'text-on-error', 'hover:bg-tertiary');
+        stageHint.textContent = `Matching ${state.nLevel} steps back. Stay focused on the grid.`;
+        updateTrialDisplay();
+        runTrial();
+      }
+
+      function handlePositionPress() {
+        if (!state.running || state.posPressed) return;
+        state.posPressed = true;
+        btnPosition.setAttribute('aria-pressed', 'true');
+        btnPosition.classList.remove('bg-surface-container-lowest', 'text-on-surface', 'border-outline-variant');
+        btnPosition.classList.add('bg-primary-container', 'text-on-primary', 'border-primary');
+      }
+
+      function handleSoundPress() {
+        if (!state.running || state.sndPressed || !state.audioEnabled) return;
+        state.sndPressed = true;
+        btnSound.setAttribute('aria-pressed', 'true');
+        btnSound.classList.remove('bg-surface-container-lowest', 'text-on-surface', 'border-outline-variant');
+        btnSound.classList.add('bg-secondary', 'text-on-secondary', 'border-secondary');
+      }
+
+      btnStartNext.addEventListener('click', () => {
+        if (state.running) stopBlock();
+        else startBlock();
+      });
+      panelNextBtn.addEventListener('click', startBlock);
+      closeProgressBtn.addEventListener('click', () => progressPanel.classList.add('hidden'));
+      btnPosition.addEventListener('click', handlePositionPress);
+      btnSound.addEventListener('click', handleSoundPress);
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'a' || e.key === 'A') handlePositionPress();
+        if (e.key === 'l' || e.key === 'L') handleSoundPress();
+      });
+
+      document.querySelectorAll('.n-level-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (state.running) return;
+          state.nLevel = parseInt(btn.getAttribute('data-n-level'), 10);
+          document.querySelectorAll('.n-level-btn').forEach(b => {
+            const active = b === btn;
+            b.setAttribute('aria-pressed', String(active));
+            b.className = active
+              ? 'n-level-btn inline-flex items-center justify-center px-3 py-1 rounded-full bg-primary text-on-primary font-label text-label-sm transition-colors duration-state-change ease-state-change'
+              : 'n-level-btn inline-flex items-center justify-center px-3 py-1 rounded-full bg-surface-container-lowest text-on-surface-variant font-label text-label-sm hover:bg-surface-container transition-colors duration-state-change ease-state-change';
+          });
+          stageHint.textContent = `Press Start to begin a ${state.nLevel}-back block. Match Position (A) or Sound (L).`;
+        });
+      });
+
+      document.querySelectorAll('.speed-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (state.running) return;
+          state.intervalMs = parseInt(btn.getAttribute('data-speed'), 10);
+          document.querySelectorAll('.speed-btn').forEach(b => {
+            const active = b === btn;
+            b.setAttribute('aria-pressed', String(active));
+            b.className = active
+              ? 'speed-btn inline-flex items-center justify-center px-3 py-1 rounded-full bg-secondary text-on-secondary font-mono text-mono-sm tabular-nums transition-colors duration-state-change ease-state-change'
+              : 'speed-btn inline-flex items-center justify-center px-3 py-1 rounded-full bg-surface-container-lowest text-on-surface-variant font-mono text-mono-sm tabular-nums hover:bg-surface-container transition-colors duration-state-change ease-state-change';
+          });
+        });
+      });
+
+      function setSettingsOpen(open) {
+        if (open) {
+          settingsDrawer.classList.remove('hidden');
+          settingsBackdrop.classList.remove('hidden');
+        } else {
+          settingsDrawer.classList.add('hidden');
+          settingsBackdrop.classList.add('hidden');
+        }
+      }
+
+      openSettingsBtn.addEventListener('click', () => setSettingsOpen(true));
+      closeSettingsBtn.addEventListener('click', () => setSettingsOpen(false));
+      settingsBackdrop.addEventListener('click', () => setSettingsOpen(false));
+
+      function updateSwitchVisual(btn, checked) {
+        btn.setAttribute('aria-checked', String(checked));
+        const thumb = btn.querySelector('.toggle-thumb');
+        if (checked) {
+          btn.classList.remove('bg-surface-container-highest', 'border', 'border-outline-variant');
+          btn.classList.add('bg-primary');
+          thumb.classList.remove('translate-x-0', 'bg-surface-container-lowest');
+          thumb.classList.add('translate-x-5', 'bg-on-primary');
+        } else {
+          btn.classList.remove('bg-primary');
+          btn.classList.add('bg-surface-container-highest', 'border', 'border-outline-variant');
+          thumb.classList.remove('translate-x-5', 'bg-on-primary');
+          thumb.classList.add('translate-x-0', 'bg-surface-container-lowest');
+        }
+      }
+
+      const toggleAudio = document.getElementById('toggle-audio');
+      const toggleHints = document.getElementById('toggle-hints');
+
+      toggleAudio.addEventListener('click', () => {
+        state.audioEnabled = !state.audioEnabled;
+        updateSwitchVisual(toggleAudio, state.audioEnabled);
+        btnSound.disabled = !state.audioEnabled;
+        btnSound.classList.toggle('opacity-50', !state.audioEnabled);
+      });
+
+      toggleHints.addEventListener('click', () => {
+        state.visualHints = !state.visualHints;
+        updateSwitchVisual(toggleHints, state.visualHints);
+      });
+
+      document.querySelectorAll('.letter-set-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.letterSetSize = parseInt(btn.getAttribute('data-letters'), 10);
+          document.querySelectorAll('.letter-set-btn').forEach(b => {
+            const active = b === btn;
+            b.setAttribute('aria-pressed', String(active));
+            b.className = active
+              ? 'letter-set-btn px-gutter-md py-2 rounded-full bg-primary text-on-primary font-label text-label-sm transition-colors duration-state-change ease-state-change'
+              : 'letter-set-btn px-gutter-md py-2 rounded-full bg-surface-container-low text-on-surface-variant border border-outline-variant font-label text-label-sm hover:bg-surface-container transition-colors duration-state-change ease-state-change';
+          });
+        });
+      });
+
+      document.querySelectorAll('.voice-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.voiceType = btn.getAttribute('data-voice');
+          document.querySelectorAll('.voice-btn').forEach(b => {
+            const active = b === btn;
+            b.setAttribute('aria-pressed', String(active));
+            b.className = active
+              ? 'voice-btn px-gutter-md py-2 rounded-full bg-primary text-on-primary font-label text-label-sm transition-colors duration-state-change ease-state-change'
+              : 'voice-btn px-gutter-md py-2 rounded-full bg-surface-container-low text-on-surface-variant border border-outline-variant font-label text-label-sm hover:bg-surface-container transition-colors duration-state-change ease-state-change';
+          });
+        });
+      });
+
+      document.querySelectorAll('.length-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.sessionLength = parseInt(btn.getAttribute('data-length'), 10);
+          document.querySelectorAll('.length-btn').forEach(b => {
+            const active = b === btn;
+            b.setAttribute('aria-pressed', String(active));
+            b.className = active
+              ? 'length-btn px-gutter-md py-2 rounded-full bg-primary text-on-primary font-mono text-mono-sm tabular-nums transition-colors duration-state-change ease-state-change'
+              : 'length-btn px-gutter-md py-2 rounded-full bg-surface-container-low text-on-surface-variant border border-outline-variant font-mono text-mono-sm tabular-nums hover:bg-surface-container transition-colors duration-state-change ease-state-change';
+          });
+          if (!state.running) updateTrialDisplay();
+        });
+      });
+
+      updateTrialDisplay();
+    })();
+  </script>
+
+
+</body></html>

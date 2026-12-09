@@ -1,0 +1,6 @@
+{
+  "name": "Dual N-Back",
+  "description": "A focused Dual N-Back working memory training game with configurable N-levels, stimulus pacing, spoken audio cues, and block performance summaries.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

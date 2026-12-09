@@ -1,0 +1,71 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #00652C;
+  --color-on-primary: #FFFFFF;
+  --color-primary-container: #15803D;
+  --color-on-primary-container: #D3FFD5;
+
+  --color-secondary: #006398;
+  --color-on-secondary: #FFFFFF;
+  --color-secondary-container: #5BB8FE;
+  --color-on-secondary-container: #00476E;
+
+  --color-tertiary: #97344A;
+  --color-on-tertiary: #FFFFFF;
+  --color-tertiary-container: #B64C62;
+  --color-on-tertiary-container: #FFF1F1;
+
+  --color-error: #BF0715;
+  --color-on-error: #FFFFFF;
+  --color-error-container: #FFDAD6;
+  --color-on-error-container: #93000B;
+
+  --color-success: #006E2D;
+  --color-on-success: #FFFFFF;
+  --color-success-container: #7FFC97;
+  --color-on-success-container: #002109;
+
+  --color-background: #F8FAF8;
+  --color-on-background: #191C1B;
+  --color-surface: #F8FAF8;
+  --color-surface-dim: #D8DAD9;
+  --color-surface-bright: #F8FAF8;
+  --color-surface-container-lowest: #FFFFFF;
+  --color-surface-container-low: #F2F4F2;
+  --color-surface-container: #ECEEEC;
+  --color-surface-container-high: #E6E9E7;
+  --color-surface-container-highest: #E1E3E1;
+  --color-on-surface: #191C1B;
+  --color-surface-variant: #DAE6D7;
+  --color-on-surface-variant: #3F493F;
+  --color-outline: #6F7A6E;
+  --color-outline-variant: #BECABC;
+
+  --color-inverse-surface: #2E3130;
+  --color-inverse-on-surface: #EFF1EF;
+  --color-inverse-primary: #79DB8D;
+  --color-scrim: #000000;
+
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-headline: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-title: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-label: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --radius-sm: 6px;
+  --radius-md: 16px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+}
+
+@layer base {
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
